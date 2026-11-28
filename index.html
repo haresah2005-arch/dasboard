@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Holographic Blue Dashboard | Harisah Satapo</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{--navy:#09265b;--blue:#1769d2;--cyan:#53d8ff;--ink:#17345f;--muted:#6882a8;--line:#dceaff;--glass:rgba(255,255,255,.78)}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Thai","Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 85% 8%,#d8f4ff 0,transparent 27%),radial-gradient(circle at 4% 30%,#dce9ff 0,transparent 30%),linear-gradient(135deg,#f8fcff,#eaf3ff 55%,#f7fbff);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(62,143,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(62,143,230,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+header{padding:28px clamp(18px,4vw,58px) 20px;position:relative;overflow:hidden;background:linear-gradient(110deg,#08265c,#1259b3 65%,#168ed0);color:white;box-shadow:0 15px 45px #1d63ad30}
+header:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #8deaff66;border-radius:50%;right:-70px;top:-280px;box-shadow:0 0 0 24px #8deaff12,0 0 0 58px #8deaff0d,0 0 55px #5de4ff55}
+.eyebrow{letter-spacing:3px;font-size:11px;color:#9eeaff;font-weight:700}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;z-index:1}.hero h1{font-size:clamp(25px,4vw,42px);margin:7px 0 4px;font-weight:800}.hero p{margin:0;color:#d4eaff}.hero-mark{text-align:right;font-size:12px;color:#bfeaff;letter-spacing:2px}.hero-mark b{display:block;font-size:27px;color:white;letter-spacing:4px}
+main{max-width:1500px;margin:auto;padding:24px clamp(14px,3vw,42px) 50px;position:relative}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#1261c7,#16a0dc);color:white;font-weight:700;box-shadow:0 8px 20px #1673c533;cursor:pointer}.btn.secondary{background:white;color:#1764bb;border:1px solid #c9e2ff;box-shadow:none}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--glass);border:1px solid #fff;border-radius:20px;padding:20px;box-shadow:0 12px 32px #2a68a314,inset 0 1px 0 white;backdrop-filter:blur(14px);position:relative;overflow:hidden}.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#38a6ff,#83eaff,transparent)}
+.kpi{grid-column:span 3;min-height:128px}.kpi .label{font-size:13px;color:var(--muted)}.kpi .value{font-size:28px;font-weight:800;color:#1156a8;margin:10px 0 3px}.kpi small{color:#7a94b6}
+.section{grid-column:span 6}.wide{grid-column:span 12}.third{grid-column:span 4}.card h2{font-size:17px;margin:0 0 4px;color:#104d98}.sub{font-size:11px;color:#8aa1bd;letter-spacing:1px;margin-bottom:16px}.info-list{display:grid;gap:10px}.info{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e7f0fc;padding:7px 0;font-size:14px}.info span:first-child{color:#7189a9}.info strong{text-align:right;color:#214a7c}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#e8f4ff;border:1px solid #cde8ff;color:#1761b4;padding:8px 12px;border-radius:30px;font-size:13px}.empty{color:#8aa0bc;font-style:italic}
+.chartbox{height:250px;position:relative}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e5effb;white-space:nowrap}th{color:#2764a8;background:#f0f7ff}td{color:#456487}
+footer{text-align:center;color:#829bb9;font-size:11px;padding:24px}
+#file{display:none}.notice{background:#e9f6ff;border:1px solid #cdeaff;color:#356a9e;border-radius:12px;padding:12px 14px;font-size:12px;margin:0 0 18px}
+@media(max-width:900px){.kpi{grid-column:span 6}.section,.third{grid-column:span 12}.hero-mark{display:none}}
+@media(max-width:520px){.kpi{grid-column:span 12}.card{padding:16px}.hero h1{font-size:25px}}
+</style></head>
+<body>
+<header><div class="hero"><div><div class="eyebrow">PREMIUM • HEALTH • ACADEMIC • DIGITAL</div><h1>Executive Holographic Blue Dashboard</h1><p>ข้อมูลประวัติส่วนบุคคล • การศึกษา • ความเชี่ยวชาญ • ผลงาน</p></div><div class="hero-mark"><b>RESUME</b>CURRICULUM VITAE</div></div></header>
+<main>
+<div class="toolbar"><div><b>ภาพรวมข้อมูลบุคคล</b><div class="hint">อัปโหลด Excel เพื่อแทนที่ข้อมูลและสร้างตาราง/กราฟใหม่</div></div><div class="upload"><label class="btn" for="file">＋ อัปโหลดไฟล์ Excel</label><input id="file" type="file" accept=".xlsx,.xls,.csv"><button class="btn secondary" onclick="downloadCSV()">ส่งออกข้อมูล CSV</button><button class="btn secondary" onclick="resetData()">คืนค่าข้อมูลตัวอย่าง</button></div></div>
+<div class="notice">หมายเหตุ: ไฟล์ HTML นี้เปิดใช้งานได้โดยตรง การอ่าน Excel และแสดงกราฟใช้ไลบรารีจาก CDN จึงต้องเชื่อมต่ออินเทอร์เน็ตขณะใช้งานฟังก์ชันดังกล่าว</div>
+<div class="grid">
+<div class="card kpi"><div class="label">ชื่อ-นามสกุล</div><div class="value" style="font-size:21px" id="kName">ฮารีซะห์ สะตาปอ</div><small>Harisah Satapo</small></div>
+<div class="card kpi"><div class="label">สถานะการศึกษา</div><div class="value" style="font-size:21px">กำลังศึกษา</div><small>มหาวิทยาลัยราชภัฏภูเก็ต</small></div>
+<div class="card kpi"><div class="label">ด้านความเชี่ยวชาญ</div><div class="value" id="kSkills">4</div><small>หัวข้อความเชี่ยวชาญ</small></div>
+<div class="card kpi"><div class="label">ผลงาน / รางวัล</div><div class="value" id="kAwards">0</div><small>รายการที่ระบุในข้อมูล</small></div>
+
+<div class="card section"><h2>ข้อมูลส่วนบุคคล</h2><div class="sub">PERSONAL INFORMATION</div><div class="info-list" id="personal"></div></div>
+<div class="card section"><h2>ประวัติการศึกษาและประสบการณ์</h2><div class="sub">EDUCATION & EXPERIENCE</div><div class="info-list" id="education"></div></div>
+<div class="card section"><h2>ความเชี่ยวชาญ</h2><div class="sub">AREAS OF EXPERTISE</div><div class="chips" id="skills"></div></div>
+<div class="card section"><h2>ทักษะด้านเทคโนโลยีและ AI</h2><div class="sub">DIGITAL & AI SKILLS</div><div class="info-list" id="digital"></div></div>
+<div class="card third"><h2>สรุปหมวดหมู่ข้อมูล</h2><div class="sub">PROFILE OVERVIEW</div><div class="chartbox"><canvas id="overviewChart"></canvas></div></div>
+<div class="card third"><h2>ทักษะที่ระบุ</h2><div class="sub">SKILLS DISTRIBUTION</div><div class="chartbox"><canvas id="skillsChart"></canvas></div></div>
+<div class="card third"><h2>ผลงานและรางวัล</h2><div class="sub">RESEARCH & ACHIEVEMENTS</div><div class="info-list" id="achievements"></div></div>
+<div class="card wide"><h2>ตารางข้อมูลจากไฟล์ Excel</h2><div class="sub">UPLOADED DATA PREVIEW • เลือกไฟล์ Excel เพื่อแสดงข้อมูลในชีตแรก</div><div class="tablewrap"><table id="dataTable"><thead></thead><tbody><tr><td class="empty">ยังไม่มีการอัปโหลดไฟล์ Excel — กดปุ่ม “อัปโหลดไฟล์ Excel” เพื่อเริ่มต้น</td></tr></tbody></table></div></div>
+<div class="card wide"><h2>สรุปความเป็นตัวตน</h2><div class="sub">ABOUT ME</div><p style="line-height:1.9;margin:0;color:#48688f">เป็นผู้ที่มีความมุ่งมั่นในการเรียนรู้และพัฒนาตนเอง พร้อมที่จะสร้างสรรค์สิ่งดี ๆ เพื่อสุขภาพของประชาชน และขับเคลื่อนงานด้านสาธารณสุขอย่างมืออาชีพ</p></div>
+</div><footer>EXECUTIVE HOLOGRAPHIC BLUE DASHBOARD • Designed for standalone use</footer></main>
+<script>
+const initial={
+personal:[["ชื่อ–นามสกุล","ฮารีซะห์ สะตาปอ"],["ชื่อเล่น","รีซะห์"],["อายุ","21 ปี"],["สาขา","วิทยาศาสตร์สุขภาพ"],["สถาบัน","มหาวิทยาลัยราชภัฏภูเก็ต"]],
+education:[["สถานะการศึกษา","กำลังศึกษาอยู่"],["ระดับปริญญา","—"],["ปีที่สำเร็จการศึกษา","—"],["ประสบการณ์ทำงาน","ยังไม่มีข้อมูลระบุ"]],
+skills:["งานด้านสุขภาพและสาธารณสุข","งานวิชาการและการวิจัย","การบริหารจัดการ","การใช้เทคโนโลยีเพื่อการพัฒนางาน"],
+digital:[["AI Tools","—"],["Programming","—"],["Data Analytics","—"],["Digital Systems","—"],["ทักษะอื่น ๆ","—"]],
+achievements:[["ผลงานวิจัย","—"],["นวัตกรรม","—"],["โครงการสำคัญ","—"],["รางวัล","—"],["ผลงานดีเด่น","—"]]
+};
+let data=JSON.parse(JSON.stringify(initial)), charts=[];
+function renderList(id,arr){document.getElementById(id).innerHTML=arr.map(x=>`<div class="info"><span>${esc(x[0])}</span><strong>${esc(x[1])}</strong></div>`).join("")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){renderList("personal",data.personal);renderList("education",data.education);renderList("digital",data.digital);renderList("achievements",data.achievements);document.getElementById("skills").innerHTML=data.skills.map(s=>`<span class="chip">✦ ${esc(s)}</span>`).join("");document.getElementById("kSkills").textContent=data.skills.length;document.getElementById("kAwards").textContent=data.achievements.filter(x=>x[1]&&x[1]!=="—"&&x[1]!=="-").length;const nm=data.personal.find(x=>/ชื่อ.?นามสกุล/.test(x[0]));if(nm)document.getElementById("kName").textContent=nm[1];makeCharts()}
+function makeCharts(){charts.forEach(c=>c.destroy());charts=[];charts.push(new Chart(document.getElementById("overviewChart"),{type:"doughnut",data:{labels:["ข้อมูลส่วนบุคคล","การศึกษา","ความเชี่ยวชาญ","ทักษะดิจิทัล","ผลงาน"],datasets:[{data:[data.personal.length,data.education.length,data.skills.length,data.digital.length,data.achievements.length],backgroundColor:["#1769d2","#43b5e8","#70d8e9","#7399e8","#b5c9ed"],borderWidth:2,borderColor:"#fff"}]},options:{maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:10}}}}}}));charts.push(new Chart(document.getElementById("skillsChart"),{type:"bar",data:{labels:data.skills.map((_,i)=>"ทักษะ "+(i+1)),datasets:[{data:data.skills.map(()=>1),backgroundColor:["#1769d2","#35a9dc","#69cde5","#8caeea"],borderRadius:7}]},options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false,beginAtZero:true,max:1.2},y:{grid:{display:false}}}}}))}
+function resetData(){data=JSON.parse(JSON.stringify(initial));document.querySelector("#dataTable thead").innerHTML="";document.querySelector("#dataTable tbody").innerHTML='<tr><td class="empty">ยังไม่มีการอัปโหลดไฟล์ Excel</td></tr>';render()}
+document.getElementById("file").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(!window.XLSX)throw Error("ไม่สามารถโหลดตัวอ่าน Excel ได้ กรุณาตรวจสอบอินเทอร์เน็ต");const buf=await f.arrayBuffer(),wb=XLSX.read(buf,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:""});if(!rows.length)throw Error("ไม่พบข้อมูลในชีต");const head=rows[0],body=rows.slice(1).filter(r=>r.some(v=>v!==""));document.querySelector("#dataTable thead").innerHTML="<tr>"+head.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr>";document.querySelector("#dataTable tbody").innerHTML=body.map(r=>"<tr>"+head.map((_,i)=>`<td>${esc(r[i]??"")}</td>`).join("")+"</tr>").join("");alert("นำเข้าข้อมูลสำเร็จ: "+f.name+" ("+body.length+" แถว)");}catch(err){alert("ไม่สามารถอ่านไฟล์ได้: "+err.message)}e.target.value=""});
+function downloadCSV(){const rows=[["หมวดหมู่","หัวข้อ","ข้อมูล"],...Object.entries(data).flatMap(([k,v])=>Array.isArray(v)?v.map((x,i)=>[k,Array.isArray(x)?x[0]:"รายการ "+(i+1),Array.isArray(x)?x[1]:x]):[])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="dashboard-data.csv";a.click();URL.revokeObjectURL(a.href)}
+render();
+</script></body></html>
